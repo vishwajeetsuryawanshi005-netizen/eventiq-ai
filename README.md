@@ -7,7 +7,7 @@ EVENTIQ AI is a hackathon MVP for planning and managing birthdays, weddings, col
 | Link | |
 | --- | --- |
 | Source code | [GitHub repository](https://github.com/vishwajeetsuryawanshi005-netizen/eventiq-ai) |
-| Live demo | Pending Render deployment |
+| Live demo | [Open EVENTIQ AI](https://eventiq-ai.onrender.com) |
 
 ## What it does
 
