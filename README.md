@@ -1,12 +1,46 @@
 # EVENTIQ AI
 
-EVENTIQ AI is a local event-planning MVP. MASTERMIND creates the strategy, WORKHORSE turns it into an execution plan, and DEVIL'S ADVOCATE reviews the two plans and can request up to two revisions.
+**Plan better events with three collaborating AI agents.**
 
-## Requirements
+EVENTIQ AI is a hackathon MVP for planning and managing birthdays, weddings, college events, conferences, and more. It turns an event brief into a practical schedule, budget, checklist, and risk review.
 
-- Node.js LTS (20 or newer) and npm
+| Link | |
+| --- | --- |
+| Source code | [GitHub repository](https://github.com/vishwajeetsuryawanshi005-netizen/eventiq-ai) |
+| Live demo | Pending Render deployment |
+
+## What it does
+
+- Collects event type, date, guest count, budget, location, duration, food preferences, and special requirements.
+- Creates an event strategy, actionable execution plan, and final risk review.
+- Shows the three agents' status, contributions, and revision history.
+- Includes schedule, budget and expenses, preparation checklist, guest and food counters, decoration inspiration, safety guidance, and a final report.
+- Saves event details and planning progress in this browser using local storage.
+- Includes themed-party and destination-wedding inspiration photos. Photos are ideas only, not bookable venues.
+
+## The agent trio
+
+1. **MASTERMIND — Strategic Planner** creates the event strategy, activities, schedule outline, and initial budget allocation.
+2. **WORKHORSE — Execution Agent** turns that strategy into tasks, a detailed schedule, a budget breakdown, and food estimates.
+3. **DEVIL'S ADVOCATE — Auditor and Risk Manager** reviews both plans for budget, schedule, food, and missing-task issues.
+
+The agents pass their outputs to one another in that order. The auditor can request up to two revisions. JavaScript checks also validate key totals and conflicts; the app reports remaining issues rather than claiming an unapproved plan is approved.
+
+## Technology
+
+- React and Vite frontend
+- Node.js and Express backend
+- Gemini API for real agent responses (optional)
+- Local storage for MVP data persistence
+- Plain CSS and Lucide React icons
+
+## Run locally
+
+### Requirements
+
+- Node.js 20 or newer and npm
 - VS Code (recommended)
-- A Gemini API key for real AI planning (optional; demo mode works without one)
+- A Gemini API key for real AI responses (optional; demo mode works without it)
 
 If Node.js is not installed, open PowerShell and run:
 
@@ -14,59 +48,50 @@ If Node.js is not installed, open PowerShell and run:
 winget install --id OpenJS.NodeJS.LTS --exact --source winget --accept-package-agreements --accept-source-agreements
 ```
 
-Restart VS Code after installation so its terminal picks up the Node.js PATH.
+Restart VS Code after installing Node.js.
 
-## Install
+### Install dependencies
 
-Open the `eventiq-ai` folder in VS Code. In the integrated terminal, install the server and browser-app dependencies:
+Open the `eventiq-ai` project folder in VS Code. In a terminal at the project root, run:
 
 ```powershell
 npm.cmd install
 npm.cmd install --prefix client
 ```
 
-For real Gemini responses, copy `.env.example` to `.env` in the project root and add your API key:
+### Configure Gemini (optional)
+
+Copy the example environment file and open `.env`:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Open `.env` and replace `your_gemini_api_key_here`. The key stays on the server and is ignored by Git. Without a key, submit the event form and choose **Try a clearly labelled demo plan instead**. Demo results are sample estimates, not AI responses.
+Set `GEMINI_API_KEY` to your key. The server reads `GEMINI_MODEL` and `PORT` from this file too. **Keep `.env` private:** it is ignored by Git. Never put the key in frontend code, GitHub, or a chat message.
 
-## Run locally
+Without a key, the app explains that AI is unavailable and offers a clearly labelled demo plan. Demo plans are sample output, not Gemini responses.
 
-Open two integrated terminals in the project root.
+### Start the app
 
-Terminal 1 — backend:
+Open two terminals in the project root.
+
+Terminal 1 — Express backend:
 
 ```powershell
 npm.cmd run dev
 ```
 
-Terminal 2 — Vite frontend:
+Terminal 2 — React frontend:
 
 ```powershell
 npm.cmd run client
 ```
 
-Open the local address printed by Vite (usually `http://localhost:5173`). Keep both terminals running. The Vite development server proxies `/api` requests to the Express server on port 3001.
+Open the URL printed by Vite, usually `http://localhost:5173`. Keep both terminals running. During development, Vite forwards `/api` requests to Express on port `3001`.
 
-## Try it
+## Useful commands
 
-1. Select **Create event** and enter an event type, future date, guest count, budget, location, duration, and any food preferences or extra requirements.
-2. Select **Generate event plan**. With a configured Gemini key, the server runs all three agents in order and displays their separate contributions. If Gemini is unavailable, the form shows the error and offers an explicitly labelled demo plan.
-3. Use the sidebar to review the schedule, budget, checklist, guest/food counters, decoration suggestions, safety checklist, and final report.
-4. Checklist progress, event details, organizer contact, expenses, and counters are saved in this browser's local storage.
-
-The auditor's correction loop is capped at two revisions. Budget totals, schedule timing/conflicts, missing tasks, and serving counts are checked with JavaScript in addition to the AI audit. If a plan still has issues after two revisions, the app shows the findings instead of claiming approval.
-
-## Deploy to Render
-
-The root `render.yaml` configures a free Render web service that builds the React app and serves it from Express. Push this project to GitHub, then in Render choose **New + → Blueprint**, connect the repository, and deploy. Render displays the public app URL when the first deployment finishes. Free services can take a little time to wake up after inactivity.
-
-The app runs in clearly labelled demo mode until you add `GEMINI_API_KEY` under the Render service's **Environment** settings. Set the key there, not in GitHub or frontend code; save changes to trigger a redeploy.
-
-## Checks
+Run these from the project root:
 
 ```powershell
 npm.cmd test
@@ -74,7 +99,21 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-The safety page contains general preparation guidance only. It does not dispatch help, provide live weather, or connect to CCTV or computer vision.
+## Deploy to Render
 
-The Decor & Ideas page includes locally stored inspiration photos from Unsplash and Pexels. Selecting a card adds its style to the event brief; it does not book or identify a real venue.
+The root `render.yaml` defines a free Render web service. To deploy:
+
+1. Push the project to GitHub.
+2. In Render, choose **New + → Blueprint** and connect the GitHub repository.
+3. Review the service settings and deploy. Render shows the public app URL when deployment is complete.
+4. For real Gemini responses, add `GEMINI_API_KEY` in the Render service's **Environment** settings and redeploy. Do not commit the key to GitHub.
+
+The app remains usable in labelled demo mode without a Gemini key. Free Render services may take some time to wake after inactivity.
+
+## Notes and limitations
+
+- Event information is saved in browser local storage; this MVP does not use a database or sync data across devices.
+- The safety section is general preparation guidance. It does not dispatch emergency help or provide live weather.
+- CCTV, automatic emergency dispatch, and computer-vision food tracking are not implemented.
+- Venue photos are local inspiration assets; they do not represent availability or booking options.
 
