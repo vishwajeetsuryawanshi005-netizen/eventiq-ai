@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: eventiq-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm --prefix client ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
